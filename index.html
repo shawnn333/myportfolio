@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shane Nicole H. Montances · Civil Engineering Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f0f3f7;
+      color: #1b2a3a;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+    h1, h2, h3, h4 { font-family: 'Poppins', sans-serif; font-weight: 600; }
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 28px; }
+    section { padding: 100px 0; }
+    .section-head { margin-bottom: 48px; }
+    .section-head .label {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 13px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
+      color: #2a5779; margin-bottom: 6px;
+    }
+    .section-head .label i { color: #7a9fbf; font-size: 14px; }
+    .section-head h2 {
+      font-size: clamp(30px, 4vw, 42px);
+      font-weight: 700; letter-spacing: -0.02em;
+      color: #0b263b;
+      margin-bottom: 4px;
+    }
+    .dim-line {
+      display: flex; align-items: center; gap: 8px; margin-top: 14px;
+    }
+    .dim-line .tick { width: 1px; height: 12px; background: #9bb5cc; }
+    .dim-line .bar { flex: 0 0 80px; height: 2px; background: #9bb5cc; }
+    .dim-line .tick:last-child { display: none; }
+
+    /* navbar */
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      padding: 18px 0;
+      background: rgba(240, 243, 247, 0);
+      transition: background 0.3s, box-shadow 0.3s, padding 0.3s;
+    }
+    .navbar.scrolled {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 6px 28px rgba(11, 38, 59, 0.08);
+      padding: 12px 0;
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      max-width: 1160px; margin: 0 auto; padding: 0 28px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 14px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700; color: #0b263b;
+    }
+    .brand-mark {
+      width: 40px; height: 40px; border: 2px solid #1a405c;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; font-weight: 700; color: #1a405c;
+      position: relative;
+    }
+    .brand-mark::after {
+      content: ''; position: absolute; inset: 4px; border: 1px solid rgba(26,64,92,0.2);
+    }
+    .brand-text { font-size: 15px; letter-spacing: 0.02em; line-height: 1.2; }
+    .brand-text small {
+      display: block; font-family: 'Inter', sans-serif;
+      font-weight: 500; font-size: 11px; letter-spacing: 0.14em;
+      color: #4b647a; text-transform: uppercase;
+    }
+    .nav-links { display: flex; align-items: center; gap: 32px; }
+    .nav-links a {
+      font-size: 14px; font-weight: 500; color: #1b2a3a;
+      padding: 4px 0; border-bottom: 2px solid transparent;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .nav-links a:hover { border-color: #1a405c; color: #0b263b; }
+    .nav-cta {
+      background: #1a405c; color: white !important;
+      padding: 10px 22px; border-radius: 4px; border-bottom: none !important;
+      font-weight: 600; transition: background 0.25s;
+    }
+    .nav-cta:hover { background: #0b2a40 !important; }
+    .nav-toggle { display: none; background: none; border: none; font-size: 24px; color: #0b263b; cursor: pointer; }
+
+    /* hero */
+    .hero {
+      padding: 180px 0 120px;
+      background: #f0f3f7;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: ''; position: absolute; inset: 0;
+      background-image: 
+        linear-gradient(#cbdae6 1px, transparent 1px),
+        linear-gradient(90deg, #cbdae6 1px, transparent 1px);
+      background-size: 48px 48px;
+      opacity: 0.3;
+      mask-image: radial-gradient(ellipse at 70% 30%, black 30%, transparent 70%);
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 50px;
+      align-items: center; position: relative; z-index: 2;
+    }
+    .hero-name { font-size: clamp(38px, 5.5vw, 60px); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; color: #0b263b; }
+    .hero-title { font-size: clamp(18px, 2vw, 22px); font-weight: 600; color: #1a405c; margin: 8px 0 18px; }
+    .hero-text { max-width: 520px; color: #2d4a62; font-size: 16px; }
+    .btn-group { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 32px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 14px 30px; font-weight: 600; font-size: 15px;
+      border-radius: 4px; border: 1.5px solid transparent;
+      transition: all 0.25s ease;
+      cursor: pointer;
+    }
+    .btn-primary { background: #1a405c; color: white; border-color: #1a405c; }
+    .btn-primary:hover { background: #0b2a40; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(26,64,92,0.2); }
+    .btn-outline { border-color: #1a405c; color: #1a405c; background: transparent; }
+    .btn-outline:hover { background: #1a405c; color: white; transform: translateY(-2px); }
+
+    /* enhanced photo block */
+    .photo-block {
+      display: flex; justify-content: center; align-items: center;
+      position: relative;
+    }
+    .photo-frame {
+      width: 280px; height: 340px;
+      background: linear-gradient(145deg, #1a405c, #0b263b);
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-family: 'Poppins', sans-serif;
+      font-size: 70px; font-weight: 700;
+      position: relative;
+      box-shadow: 0 20px 40px -12px rgba(11,38,59,0.4);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+    .photo-frame:hover {
+      transform: scale(1.02) translateY(-4px);
+      box-shadow: 0 28px 48px -14px rgba(11,38,59,0.5);
+    }
+    .photo-frame .corner {
+      position: absolute; width: 28px; height: 28px;
+      border: 2.5px solid rgba(255,255,255,0.9);
+    }
+    .photo-frame .c-tl { top: -1px; left: -1px; border-right: none; border-bottom: none; }
+    .photo-frame .c-tr { top: -1px; right: -1px; border-left: none; border-bottom: none; }
+    .photo-frame .c-bl { bottom: -1px; left: -1px; border-right: none; border-top: none; }
+    .photo-frame .c-br { bottom: -1px; right: -1px; border-left: none; border-top: none; }
+    .photo-frame .monogram {
+      font-size: 72px; font-weight: 700; letter-spacing: 4px;
+      text-shadow: 2px 2px 0 rgba(0,0,0,0.1);
+      z-index: 2;
+    }
+    .photo-frame .ring {
+      position: absolute; inset: 12px; border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 2px;
+    }
+    .photo-tag {
+      position: absolute; bottom: -20px; left: 50%; transform: translateX(-50%);
+      background: white; padding: 8px 24px; box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+      font-size: 12px; font-weight: 600; letter-spacing: 0.16em; color: #1a405c;
+      text-transform: uppercase; border: 1px solid #dce6ee;
+      white-space: nowrap;
+      transition: all 0.3s ease;
+    }
+    .photo-tag:hover {
+      background: #1a405c; color: white; border-color: #1a405c;
+    }
+    .photo-badge {
+      position: absolute; top: -12px; right: -12px;
+      background: #c9a84c; color: #0b263b;
+      padding: 4px 14px; font-size: 11px; font-weight: 700;
+      letter-spacing: 0.08em; border-radius: 2px;
+      box-shadow: 0 4px 12px rgba(201,168,76,0.3);
+    }
+    @media (max-width: 860px) {
+      .hero-grid { grid-template-columns: 1fr; text-align: center; }
+      .hero-text { margin: 0 auto; }
+      .btn-group { justify-content: center; }
+      .photo-block { order: -1; margin-bottom: 20px; }
+      .photo-tag { bottom: -16px; }
+      .photo-badge { top: -8px; right: -8px; font-size: 10px; padding: 3px 12px; }
+      .nav-links {
+        position: fixed; top: 0; right: 0; height: 100vh; width: 78%; max-width: 320px;
+        background: white; flex-direction: column; justify-content: center; align-items: flex-start;
+        gap: 28px; padding: 0 40px;
+        transform: translateX(100%); transition: transform 0.35s ease;
+        box-shadow: -10px 0 30px rgba(0,0,0,0.08);
+      }
+      .nav-links.open { transform: translateX(0); }
+      .nav-toggle { display: block; }
+    }
+
+    /* about */
+    .about-wrap {
+      display: grid; grid-template-columns: 1fr 0.9fr; gap: 50px;
+      background: white; padding: 48px 44px; box-shadow: 0 12px 36px -12px rgba(11,38,59,0.08);
+      border-left: 6px solid #1a405c;
+    }
+    .about-wrap p { color: #2d4a62; font-size: 15.5px; }
+    .about-highlight {
+      background: #f0f5fa; padding: 28px 30px;
+    }
+    .about-highlight h4 { font-size: 15px; letter-spacing: 0.1em; text-transform: uppercase; color: #1a405c; margin-bottom: 16px; }
+    .about-highlight ul li {
+      display: flex; gap: 14px; align-items: baseline;
+      margin-bottom: 14px; font-size: 14.5px; color: #1b2a3a;
+    }
+    .about-highlight ul li i { width: 18px; color: #2a5779; }
+    @media (max-width: 860px) { .about-wrap { grid-template-columns: 1fr; } }
+
+    /* skills */
+    .skills-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
+    }
+    .skill-card {
+      background: white; padding: 32px 28px; border: 1px solid #e1eaf0;
+      transition: all 0.25s ease;
+    }
+    .skill-card:hover { transform: translateY(-6px); box-shadow: 0 12px 30px -12px rgba(11,38,59,0.12); border-color: #9bb5cc; }
+    .skill-icon {
+      width: 56px; height: 56px; background: #1a405c; color: white;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; border-radius: 50%; margin-bottom: 18px;
+    }
+    .skill-card h3 { font-size: 18px; margin-bottom: 8px; color: #0b263b; }
+    .skill-card p { font-size: 14px; color: #3b5b74; }
+    @media (max-width: 860px) { .skills-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 540px) { .skills-grid { grid-template-columns: 1fr; } }
+
+    /* experience */
+    .exp-timeline { max-width: 780px; margin: 0 auto; position: relative; }
+    .exp-timeline::before {
+      content: ''; position: absolute; left: 28px; top: 8px; bottom: 8px;
+      width: 2px; background: #d0dde8;
+    }
+    .exp-item {
+      position: relative; padding-left: 72px; margin-bottom: 44px;
+    }
+    .exp-dot {
+      position: absolute; left: 0; top: 0; width: 56px; height: 56px;
+      background: white; border: 1.5px solid #9bb5cc; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: #1a405c; font-size: 20px; z-index: 2;
+    }
+    .exp-card {
+      background: white; padding: 24px 30px; border: 1px solid #e1eaf0;
+      box-shadow: 0 4px 16px rgba(11,38,59,0.04);
+    }
+    .exp-card h3 { font-size: 18px; margin-bottom: 6px; }
+    .exp-card p { color: #2d4a62; font-size: 14.5px; }
+
+    /* education + certs */
+    .grid-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    .card-edu, .card-cert {
+      background: white; border: 1px solid #e1eaf0; padding: 32px 30px;
+      display: flex; gap: 20px; align-items: flex-start;
+      transition: box-shadow 0.25s;
+    }
+    .card-edu:hover, .card-cert:hover { box-shadow: 0 10px 28px -12px rgba(11,38,59,0.08); }
+    .card-edu .icon, .card-cert .icon {
+      width: 56px; height: 56px; background: #1a405c; color: white;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; flex-shrink: 0;
+    }
+    .card-edu h3, .card-cert h3 { font-size: 17px; margin-bottom: 4px; }
+    .card-edu .sub { font-size: 14px; color: #2d4a62; margin-bottom: 6px; }
+    .card-edu .school-name {
+      display: inline-block; margin-top: 10px; font-size: 14px; font-weight: 600;
+      color: #1a405c; background: #e6eef6; padding: 5px 18px; letter-spacing: 0.03em;
+      border-radius: 2px;
+    }
+    .card-cert p { font-size: 14px; color: #2d4a62; margin: 4px 0 8px; }
+    .cert-badge {
+      display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.12em;
+      background: #1a405c; color: white; padding: 4px 16px;
+      border-radius: 2px;
+    }
+    @media (max-width: 860px) { .grid-2col { grid-template-columns: 1fr; } }
+
+    /* contact */
+    .contact-section {
+      background: #0b263b; color: white;
+    }
+    .contact-section .section-head h2 { color: white; }
+    .contact-section .section-head .label { color: #7a9fbf; }
+    .contact-section .dim-line .tick, .contact-section .dim-line .bar { background: rgba(255,255,255,0.2); }
+    .contact-grid {
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 24px;
+    }
+    .contact-card {
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+      padding: 28px 24px;
+      transition: background 0.25s, transform 0.25s;
+    }
+    .contact-card:hover {
+      background: rgba(255,255,255,0.08);
+      transform: translateY(-4px);
+    }
+    .contact-card i { font-size: 22px; color: #7a9fbf; margin-bottom: 12px; display: block; }
+    .contact-card h4 { color: white; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 8px; }
+    .contact-card a, .contact-card .addr { color: #cbdae6; font-size: 14.5px; display: block; line-height: 1.6; }
+    .contact-card a:hover { color: white; }
+    @media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; } }
+
+    footer {
+      background: #0b263b; border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 26px 0;
+    }
+    .footer-inner {
+      max-width: 1160px; margin: 0 auto; padding: 0 28px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    }
+    .footer-inner p { color: #7a9fbf; font-size: 13px; }
+    .footer-mark { font-size: 13px; letter-spacing: 0.06em; color: #5b7f9a; }
+
+    /* reveal */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    .reveal-d1 { transition-delay: 0.06s; }
+    .reveal-d2 { transition-delay: 0.12s; }
+    .reveal-d3 { transition-delay: 0.18s; }
+    .reveal-d4 { transition-delay: 0.24s; }
+    @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="#home" class="brand">
+      <div class="brand-mark">SN</div>
+      <div class="brand-text">Shane Nicole <small>Civil Engineering</small></div>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#certifications">Certifications</a></li>
+      <li><a href="#contact" class="nav-cta">Contact</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle"><i class="fa-solid fa-bars"></i></button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div class="reveal is-visible">
+      <div class="section-head" style="margin-bottom: 16px;">
+        <div class="label"><i class="fa-regular fa-compass"></i> Civil Engineering</div>
+      </div>
+      <h1 class="hero-name">Shane Nicole<br>H. Montances</h1>
+      <div class="hero-title">Project-oriented Civil Engineer · Designer · Planner</div>
+      <p class="hero-text">Experienced in delivering detailed design documentation, site coordination, and construction-ready solutions. Passionate about sustainable infrastructure and precise execution.</p>
+      <div class="btn-group">
+        <a href="#" class="btn btn-primary"><i class="fa-regular fa-file-pdf"></i> Portfolio PDF</a>
+        <a href="#contact" class="btn btn-outline"><i class="fa-regular fa-paper-plane"></i> Connect</a>
+      </div>
+    </div>
+    <div class="photo-block reveal is-visible reveal-d2">
+      <div class="photo-frame">
+        <span class="corner c-tl"></span><span class="corner c-tr"></span>
+        <span class="corner c-bl"></span><span class="corner c-br"></span>
+        <span class="ring"></span>
+        <span class="monogram">SN</span>
+        <span class="photo-badge"><i class="fa-regular fa-star" style="margin-right: 4px;"></i> PE-track</span>
+        <div class="photo-tag">Profile · 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="label"><i class="fa-regular fa-pen-ruler"></i> About</div>
+      <h2>Engineering perspective</h2>
+      <div class="dim-line"><span class="tick"></span><span class="bar"></span><span class="tick"></span></div>
+    </div>
+    <div class="about-wrap reveal">
+      <div>
+        <p style="margin-bottom: 16px; font-weight: 500; color: #0b263b;">I combine technical precision with a practical mindset — from conceptual design to on-site execution. My work is driven by clarity, efficiency, and structural integrity.</p>
+        <p>With a strong foundation in AutoCAD, surveying, and materials testing, I translate engineering requirements into clear documentation. I thrive in collaborative environments where each drawing, calculation, and decision builds toward a resilient outcome.</p>
+      </div>
+      <div class="about-highlight">
+        <h4>Core focus</h4>
+        <ul>
+          <li><i class="fa-regular fa-object-ungroup"></i> Structural detailing &amp; drafting</li>
+          <li><i class="fa-regular fa-map"></i> Site surveying &amp; layout planning</li>
+          <li><i class="fa-regular fa-chart-scatter"></i> Cost estimation &amp; quantity take-offs</li>
+          <li><i class="fa-regular fa-helmet-safety"></i> Safety &amp; quality assurance (SO2)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" style="background: white;">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="label"><i class="fa-regular fa-gear"></i> Capabilities</div>
+      <h2>Technical toolkit</h2>
+      <div class="dim-line"><span class="tick"></span><span class="bar"></span><span class="tick"></span></div>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card reveal"><div class="skill-icon"><i class="fa-regular fa-drafting-compass"></i></div><h3>AutoCAD &amp; Design</h3><p>Professional 2D drafting, plan sets, and layout optimisation for civil works.</p></div>
+      <div class="skill-card reveal reveal-d1"><div class="skill-icon"><i class="fa-regular fa-map-location-dot"></i></div><h3>Surveying &amp; Layout</h3><p>Field data collection, topographical mapping, and construction stakeout.</p></div>
+      <div class="skill-card reveal reveal-d2"><div class="skill-icon"><i class="fa-regular fa-diagram-project"></i></div><h3>Project scheduling</h3><p>Resource planning, sequencing, and progress tracking using industry tools.</p></div>
+      <div class="skill-card reveal reveal-d3"><div class="skill-icon"><i class="fa-regular fa-flask"></i></div><h3>Materials testing</h3><p>Concrete, soil, and steel testing — ensuring compliance with standards.</p></div>
+      <div class="skill-card reveal reveal-d4"><div class="skill-icon"><i class="fa-regular fa-table"></i></div><h3>Estimation &amp; Excel</h3><p>Quantity take-offs, cost analysis, and engineering calculations.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="label"><i class="fa-regular fa-timeline"></i> Experience</div>
+      <h2>Project involvement</h2>
+      <div class="dim-line"><span class="tick"></span><span class="bar"></span><span class="tick"></span></div>
+    </div>
+    <div class="exp-timeline">
+      <div class="exp-item reveal">
+        <div class="exp-dot"><i class="fa-regular fa-pen-ruler"></i></div>
+        <div class="exp-card"><h3>Design &amp; Drafting</h3><p>Developed structural plans, site layouts, and detail drawings for residential and commercial projects. Translated engineering concepts into constructible documents.</p></div>
+      </div>
+      <div class="exp-item reveal reveal-d1">
+        <div class="exp-dot"><i class="fa-regular fa-people-group"></i></div>
+        <div class="exp-card"><h3>Field coordination</h3><p>Collaborated with site teams to verify dimensions, resolve design conflicts, and ensure alignment with project specifications.</p></div>
+      </div>
+      <div class="exp-item reveal reveal-d2">
+        <div class="exp-dot"><i class="fa-regular fa-helmet-safety"></i></div>
+        <div class="exp-card"><h3>Safety &amp; compliance</h3><p>Safety Officer 2 (SO2) certified — implemented hazard controls and promoted safety culture on construction sites.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION & CERTIFICATIONS -->
+<section id="education" style="background: white;">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="label"><i class="fa-regular fa-graduation-cap"></i> Education</div>
+      <h2>Academic background</h2>
+      <div class="dim-line"><span class="tick"></span><span class="bar"></span><span class="tick"></span></div>
+    </div>
+    <div class="grid-2col">
+      <div class="card-edu reveal">
+        <div class="icon"><i class="fa-regular fa-building-columns"></i></div>
+        <div>
+          <h3>Bachelor of Science in Civil Engineering</h3>
+          <div class="sub">Candidate · 4th year</div>
+          <span class="school-name">Cebu Institute of Technology – University</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="certifications">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="label"><i class="fa-regular fa-certificate"></i> Certifications</div>
+      <h2>Professional credentials</h2>
+      <div class="dim-line"><span class="tick"></span><span class="bar"></span><span class="tick"></span></div>
+    </div>
+    <div class="grid-2col">
+      <div class="card-cert reveal">
+        <div class="icon"><i class="fa-regular fa-shield-halved"></i></div>
+        <div>
+          <h3>Safety Officer 2 (SO2)</h3>
+          <p>Occupational safety, hazard identification, and risk mitigation for construction environments.</p>
+          <span class="cert-badge">SO2 Certified</span>
+        </div>
+      </div>
+      <div class="card-cert reveal reveal-d1">
+        <div class="icon"><i class="fa-regular fa-compass"></i></div>
+        <div>
+          <h3>AutoCAD Proficiency</h3>
+          <p>Advanced drafting, layer management, and annotation for civil engineering drawings.</p>
+          <span class="cert-badge">Advanced</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="label"><i class="fa-regular fa-paper-plane"></i> Connect</div>
+      <h2>Let's build something</h2>
+      <div class="dim-line"><span class="tick"></span><span class="bar"></span><span class="tick"></span></div>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card reveal"><i class="fa-regular fa-phone"></i><h4>Phone</h4><a href="tel:09924677327">0992 467 7327</a></div>
+      <div class="contact-card reveal reveal-d1"><i class="fa-regular fa-envelope"></i><h4>Email</h4><a href="mailto:bpshanenicole.montances@gmail.com">bpshanenicole.montances@gmail.com</a></div>
+      <div class="contact-card reveal reveal-d2"><i class="fa-regular fa-location-dot"></i><h4>Location</h4><span class="addr">Cebu, Philippines</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <p>&copy; <span id="year"></span> Shane Nicole H. Montances · Civil Engineering</p>
+    <p class="footer-mark">precision · clarity · build</p>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 30);
+  });
+
+  const toggle = document.getElementById('navToggle');
+  const links = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => {
+    links.classList.toggle('open');
+    toggle.querySelector('i').className = links.classList.contains('open') ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
+  });
+  links.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      links.classList.remove('open');
+      toggle.querySelector('i').className = 'fa-solid fa-bars';
+    });
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('is-visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal:not(.is-visible)').forEach(el => observer.observe(el));
+</script>
+</body>
